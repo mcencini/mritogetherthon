@@ -11,7 +11,9 @@ It exits 1 when a check failed. Paste its whole output into a "Setup problem"
 issue when you ask for help.
 """
 
+import contextlib
 import importlib
+import io
 import json
 import os
 import platform
@@ -106,8 +108,15 @@ def check_python():
                    "voxelmorph", "neurite", "SimpleITK", "medutils", "merlinth", "merlinpy",
                    "mrinufft", "finufft", "pytorch_lightning", "torchmetrics", "optuna",
                    "cfl", "espirit"]:
+        # Some packages print while they load, for parts they leave out:
+        # MERLIN's layers that need optox, a CUDA library this CPU-only
+        # environment cannot have, and its compiled undersampling masks.
+        # Those lines are not failures, so they are kept from the report;
+        # an import that does fail is still reported, with its error.
         try:
-            version = getattr(importlib.import_module(module), "__version__", "")
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                loaded = importlib.import_module(module)
+            version = getattr(loaded, "__version__", "")
             report("ok", f"Python: {module}", version)
         except Exception as error:  # noqa: BLE001 - any failure is the report
             report("fail", f"Python: {module}", f"{type(error).__name__}: {error}")
