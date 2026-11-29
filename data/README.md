@@ -1,11 +1,20 @@
 # Data
 
-The files the hands-on sessions start from, which the organisers add.
+Input data used by the hands-on sessions.
 
-- [`phantoms/`](phantoms): the placenta phantoms of the simulation session, in
-  increasing complexity: static with uniform B0; static with B0
-  inhomogeneities in the surrounding tissue; with blood flow as well; with
-  respiratory motion of the whole phantom as well.
+## Phantoms (Zenodo)
 
-Keep large files out of git: publish them, for example on Zenodo, and add here
-the small script that downloads them.
+The simulation material uses placenta phantoms published on Zenodo:
+
+- Record: [Zenodo 24591782](https://zenodo.org/records/24591782)
+- Source folder in this repo: `material/data/phantoms/`
+
+`material/handson/day2/simulation/setup.jl` downloads these files if missing:
+
+- `ivs.phantom`
+- `outer.phantom`
+
+Notes:
+
+- Keep large binary data out of git when possible.
+- Prefer publishing datasets (for example on Zenodo) and downloading them in setup scripts.
