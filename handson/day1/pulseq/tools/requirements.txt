@@ -8,3 +8,6 @@ numpy
 scipy
 matplotlib
 sigpy
+# for the notebooks (notebooks/*.ipynb) in VS Code: Jupyter kernel and zoomable plots
+ipykernel
+ipympl

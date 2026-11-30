@@ -85,12 +85,21 @@ def show_or_save(title):
     elif 'inline' in matplotlib.get_backend().lower():
         plt.show()                      # notebook, static images
     else:
-        for n in plt.get_fignums():     # plot window or notebook widget (ipympl): zoomable
-            add_scroll_zoom(plt.figure(n))
         if not _help_shown:
             print(INTERACTIVE_HELP)
             _help_shown = True
-        plt.show()
+        notebook = 'ipympl' in matplotlib.get_backend().lower() or matplotlib.get_backend().lower() == 'widget'
+        for n in plt.get_fignums():     # plot window or notebook widget (ipympl): zoomable
+            fig = plt.figure(n)
+            add_scroll_zoom(fig)
+            if notebook and not getattr(fig, '_shown_in_notebook', False):
+                # ipympl's plt.show() displays only the active figure, and figures created under plt.ioff()
+                # (seq.plot) are not displayed at all otherwise: show them one by one, each only once
+                fig._shown_in_notebook = True
+                fig.canvas.capture_scroll = True    # mouse wheel zooms the plot instead of scrolling the page
+                plt.show()
+        if not notebook:
+            plt.show()
 
 
 def build_pulse_sequence(rf, gz=None, gzr=None, system=None):
