@@ -1267,7 +1267,9 @@ def main(
         axK.plot(ktraj[0], ktraj[1], 'b-', lw=0.5)
         axK.plot(ktrajAdc[0], ktrajAdc[1], 'r.', ms=2)
         axK.set(xlabel='kx [1/m]', ylabel='ky [1/m]', title='k-space trajectory')
-        axK.axis('equal')
+        # start zoomed to the sampled k-space: the diffusion gradients go far out (mouse wheel: zoom out)
+        kmax = 1.1 * np.abs(ktrajAdc[:2]).max()
+        axK.set(xlim=(-kmax, kmax), ylim=(-kmax, kmax), aspect='equal')
         axK.grid(True)
         fig.tight_layout()
 

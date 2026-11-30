@@ -2,7 +2,7 @@
 
 The Pulseq hands-on of day 1, copied from
 [pulseq/MRI_together_2026_pypulseq](https://github.com/pulseq/MRI_together_2026_pypulseq)
-at commit `7fe4f91345f10bf6a10da6c7d159da678faa99f4`, without its two git
+at commit `257336e32cfb1a7ad6df47d2d0131b9f54b8bb3e`, without its two git
 submodules: the environment has pypulseq 1.5.0.post1, the version they pin,
 and the MATLAB Pulseq they hold is a reference only.
 

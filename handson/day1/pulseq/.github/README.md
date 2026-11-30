@@ -81,6 +81,17 @@ Afterwards VS Code asks whether to use the new environment `.venv`: click **Yes*
 *Python: Select Interpreter* → `.venv`.) Running the files works anyway, but debugging (F5) and code completion
 need it.
 
+### 1.3. The notebooks in VS Code (optional)
+
+Prefer cells over a script? The notebooks in `notebooks/` also run locally:
+
+1. Do the setup above (section 1.2) first: it creates the environment `.venv`.
+2. Install the VS Code extension *Jupyter* (by Microsoft); VS Code suggests it when you open the folder or a `.ipynb` file.
+3. Open e.g. `notebooks/level1_beginner.ipynb`, click **Select Kernel** (top right) →
+   *Python Environments* → `.venv`. Use `.venv`, not another Python: it already has all packages,
+   including the simulation.
+4. Run the setup cell, then work through the cells as in Colab (section 1.1).
+
 ---
 
 ## 2. Choose your level
@@ -162,7 +173,7 @@ the toolbar (or the keys `o` zoom, `p` pan, `h` home) zooms and pans. All channe
 level1_beginner.py          start here (beginner)
 level2_advanced.py          start here (advanced)
 level3_expert.py            start here (expert)
-notebooks/                  the three levels and the solution as Google Colab notebooks (section 0)
+notebooks/                  the three levels and the solution as notebooks for Google Colab or VS Code (sections 1.1, 1.3)
 tools/                      everything else -- you do not need to open it
     install.py              the setup (runs automatically on the first start)
     workshop_env.py         lets the level files run in the workshop environment
