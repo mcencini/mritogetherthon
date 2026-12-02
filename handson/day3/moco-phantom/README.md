@@ -4,7 +4,9 @@ The placenta phantom of day 2, moving as it did there: the mother breathing (rig
 periodic) and the fetus kicking (local, non-rigid). The notebook images it every
 0.1 s, with noise and with the true motion of every frame, so that you can measure
 how well each correction works: rigid registration for the breathing, non-rigid for
-the kicks, and a strategy that chooses between them frame by frame.
+the kicks (TV-L1 optical flow, and the B-spline and VoxelMorph registration of the
+[ISMRM motion-correction workshop](https://github.com/lab-midas/ismrm-moco-workshop)),
+and a strategy that chooses between them frame by frame.
 
 ### In the environment
 
