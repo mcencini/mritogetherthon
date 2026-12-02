@@ -6,8 +6,9 @@ pipeline delivers it: already preprocessed. The notebook damages a copy of it
 it with the speakers' tools: DTIPlayground's slice, interlace and tensor-fit QC,
 MRIQC's image-quality metrics, and QSIRecon's tensor reconstruction, whose mean
 diffusivity drives a fully automatic placenta segmentation. The segmentation is
-then checked against the experts' mask and, as on a new scan, without it, and
-the results are written in the pipeline's format.
+then checked against the experts' mask and, as on a new scan, without it;
+QSIRecon's mean-signal kurtosis is tried as a second diffusion map. The results
+are written in the pipeline's format.
 
 ### In the environment
 
@@ -21,6 +22,7 @@ Everything it needs is in the environment: there is nothing to install.
    must stay next to it.
 
 The tools run from the notebook, for a few minutes each: DTIPlayground twice
-(about 4 and 2 minutes) and MRIQC once, in the background (about 6 minutes).
+(about 4 and 2 minutes), MRIQC once, in the background (about 6 minutes), and
+QSIRecon's kurtosis model once (about 2 minutes).
 Everything they and the notebook write goes to `~/data/zebra-placenta/day4_output`,
 outside `~/team`; the results are `placenta_mask.nii.gz` and `metrics.json`.
