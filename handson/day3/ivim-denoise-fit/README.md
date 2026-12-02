@@ -9,7 +9,7 @@ it, then fit the mono-exponential and IVIM signal equations and map the paramete
 1. **The data** is downloaded separately. Unpack it in `~/data/placenta-dwi`, outside
    `~/team` (elsewhere, set `DATA_DIR` in the notebook's first cell).
 2. **The notebook.** Open `ivim_denoise_fit.ipynb` in your team's copy,
-   `~/team/day3/ivim-denoise-fit`, in the *Python 3* kernel. It gives less code than
-   the other notebooks: it says what to find out, and you decide how.
+   `~/team/day3/ivim-denoise-fit`, in the *Python 3* kernel. It says what to find out,
+   and you decide how.
 
 Everything it needs is in the environment.
