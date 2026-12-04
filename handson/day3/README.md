@@ -11,4 +11,5 @@ The stage's contract is [`stages/postprocessing`](https://github.com/mcencini/mr
   denoising, and mono-exponential and IVIM parameter maps. Its data is downloaded
   separately, to `~/data/placenta-dwi`. Its [README](ivim-denoise-fit/README.md) says how.
 - `moco-phantom/`: motion correction on the day-2 placenta phantom: rigid registration
-  for the breathing, non-rigid for the fetal kicks. Its [README](moco-phantom/README.md) says how.
+  for the breathing, non-rigid for the fetal kicks, with the B-spline and VoxelMorph
+  registration of the ISMRM motion-correction workshop. Its [README](moco-phantom/README.md) says how.
